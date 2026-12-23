@@ -31,7 +31,7 @@ jobs:
           php-version: '8.4'
 
       - name: test for identation and syntax
-        run: php -l rand.php
+        run: find . -name '*.php' -not -path './vendor/*' -exec php -l {} \;
 
       - name: Deploy with SSH Passphrase
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
